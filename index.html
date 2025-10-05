@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bay Bites - Affordable Delicacies & Amazing Recipes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #DC143C;
+            --primary-green: #228B22;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 1000;
+            padding: 1rem 5%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: var(--primary-red);
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-red);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            padding: 3rem 5%;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-green) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: var(--primary-green);
+            color: var(--white);
+            text-align: center;
+            padding: 1rem;
+            font-weight: bold;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        /* Menu Grid */
+        .menu-categories {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--light-gray);
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item h3 {
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-price {
+            font-size: 1.3rem;
+            color: var(--primary-green);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .menu-item-btn {
+            width: 100%;
+            padding: 0.7rem;
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .menu-item-btn:hover {
+            background: var(--primary-green);
+        }
+
+        /* Cart */
+        .cart-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-red);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--shadow);
+            font-size: 1.5rem;
+            z-index: 999;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary-green);
+            color: var(--white);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Event Booking Form */
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--primary-green);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            overflow: hidden;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        /* Contact */
+        .contact-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .call-btn {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary-red);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cart-item-remove {
+            color: var(--primary-red);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin: 1rem 0;
+            text-align: right;
+        }
+
+        .checkout-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 10px var(--shadow);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-container">Logo Placeholder</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Welcome to Bay Bites</h1>
+        <p>Affordable Delicacies & Amazing Recipes</p>
+        <div class="cta-buttons">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="#events" class="btn btn-secondary">Book Event</a>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        🎉 Special Offer: 10% OFF on Orders Above ₦5000 - Limited Time!
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Our Delicious Menu</h2>
+        <div class="menu-categories">
+            <button class="category-btn active" onclick="filterMenu('all')">All</button>
+            <button class="category-btn" onclick="filterMenu('meals')">Meals</button>
+            <button class="category-btn" onclick="filterMenu('pastries')">Pastries</button>
+            <button class="category-btn" onclick="filterMenu('snacks')">Snacks</button>
+            <button class="category-btn" onclick="filterMenu('drinks')">Drinks</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- Event Booking Section -->
+    <section id="events">
+        <h2 class="section-title">Book Your Event</h2>
+        <form class="booking-form" onsubmit="submitBooking(event)">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" required>
+            </div>
+            <div class="form-group">
+                <label>Event Date *</label>
+                <input type="date" required>
+            </div>
+            <div class="form-group">
+                <label>Number of Guests *</label>
+                <input type="number" min="10" required>
+            </div>
+            <div class="form-group">
+                <label>Preferred Menu</label>
+                <select>
+                    <option>Nigerian Buffet</option>
+                    <option>Pastries & Snacks</option>
+                    <option>Mixed Menu</option>
+                    <option>Custom (Discuss with us)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Additional Details</label>
+                <textarea placeholder="Tell us more about your event..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Booking Request</button>
+        </form>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title">Our Best Sellers</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">🍛</div>
+            <div class="gallery-item">🥘</div>
+            <div class="gallery-item">🍰</div>
+            <div class="gallery-item">🥟</div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p class="testimonial-text">"Amazing food at incredible prices! Bay Bites catered my wedding and everyone loved it."</p>
+                <p class="testimonial-author">- Fatima A.</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Fresh pastries every morning! Their customer service is top-notch."</p>
+                <p class="testimonial-author">- Chidi O.</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Best jollof rice in Kano. Affordable and delicious!"</p>
+                <p class="testimonial-author">- Aisha M.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-options">
+            <a href="https://wa.me/2348000000000" class="contact-btn whatsapp-btn">
+                <span>💬</span> WhatsApp Us
+            </a>
+            <a href="tel:+2348000000000" class="contact-btn call-btn">
+                <span>📞</span> Call Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Bay Bites. All Rights Reserved.</p>
+        <p>Affordable Delicacies & Amazing Recipes</p>
+    </footer>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="openCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Cart</h2>
+                <span class="close-modal" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total" id="cartTotal">Total: ₦0</div>
+            <div class="form-group">
+                <label>Delivery Option</label>
+                <select id="deliveryOption">
+                    <option value="delivery">Home Delivery</option>
+                    <option value="pickup">Pickup</option>
+                </select>
+            </div>
+            <div class="checkout-options">
+                <button class="btn btn-primary" style="width: 100%;" onclick="checkoutOnline()">Pay Online</button>
+                <button class="btn btn-secondary" style="width: 100%;" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: 'Jollof Rice', category: 'meals', price: 1500, emoji: '🍛', description: 'Nigerian classic with chicken' },
+            { id: 2, name: 'Fried Rice', category: 'meals', price: 1500, emoji: '🍚', description: 'Delicious fried rice with veggies' },
+            { id: 3, name: 'Pounded Yam & Egusi', category: 'meals', price: 2000, emoji: '🥘', description: 'Traditional Nigerian delicacy' },
+            { id: 4, name: 'Meat Pie', category: 'pastries', price: 500, emoji: '🥧', description: 'Freshly baked meat pie' },
+            { id: 5, name: 'Doughnut', category: 'pastries', price: 300, emoji: '🍩', description: 'Soft and sweet doughnuts' },
+            { id: 6, name: 'Chin Chin', category: 'snacks', price: 800, emoji: '🍪', description: 'Crunchy Nigerian snack' },
+            { id: 7, name: 'Puff Puff', category: 'snacks', price: 500, emoji: '⚪', description: 'Sweet fried dough balls' },
+            { id: 8, name: 'Chapman', category: 'drinks', price: 1000, emoji: '🍹', description: 'Refreshing fruit drink' },
+            { id: 9, name: 'Zobo', category: 'drinks', price: 500, emoji: '🥤', description: 'Hibiscus tea drink' },
+            { id: 10, name: 'Suya', category: 'meals', price: 1200, emoji: '🍢', description: 'Spicy grilled meat' },
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function displayMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+            
+            grid.innerHTML = filtered.map(item => `
+                <div class="menu-item">
+                    <div class="menu-item-image">${item.emoji}</div>
+                    <div class="menu-item-content">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="menu-item-price">₦${item.price.toLocaleString()}</div>
+                        <button class="menu-item-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(category) {
+            currentFilter = category;
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            displayMenu(category);
+        }
+
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            updateCartCount();
+            showNotification('Added to cart!');
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const itemsDiv = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p style="text-align: center; padding: 2rem;">Your cart is empty</p>';
+            } else {
+                itemsDiv.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            ₦${item.price.toLocaleString()} x ${item.quantity}
+                        </div>
+                        <div>
+                            <strong>₦${(item.price * item.quantity).toLocaleString()}</strong>
+                            <span class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑️</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = `Total: ₦${total.toLocaleString()}`;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartCount();
+            openCart();
+        }
+
+        function checkoutOnline() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Redirecting to payment gateway... (Paystack/Flutterwave integration)');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const deliveryOption = document.getElementById('deliveryOption').value;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let message = '🛒 *Bay Bites Order*\n\n';
+            cart.forEach(item => {
+                message += `${item.name} - ₦${item.price.toLocaleString()} x ${item.quantity} = ₦${(item.price * item.quantity).toLocaleString()}\n`;
+            });
+            message += `\n*Total: ₦${total.toLocaleString()}*\n`;
+            message += `\n*Delivery Option:* ${deliveryOption === 'delivery' ? 'Home Delivery' : 'Pickup'}`;
+            
+            const whatsappUrl = `https://wa.me/2348000000000?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            let message = '🎉 *Event Booking Request*\n\n';
+            message += `Name: ${formData.get('name') || form[0].value}\n`;
+            message += `Phone: ${form[1].value}\n`;
+            message += `Date: ${form[2].value}\n`;
+            message += `Guests: ${form[3].value}\n`;
+            message += `Menu: ${form[4].value}\n`;
+            message += `Details: ${form[5].value}`;
+            
+            const whatsappUrl = `https://wa.me/2348000000000?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            form.reset();
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 120px;
+                right: 20px;
+                background: var(--primary-green);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 3000;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        displayMenu();
+    </script>
+</body>
+</html>
